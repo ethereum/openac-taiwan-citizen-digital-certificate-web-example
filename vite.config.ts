@@ -10,8 +10,9 @@ import {
   type ViteDevServer,
 } from "vite";
 
-const RELEASE_BASE =
-  "https://github.com/privacy-ethereum/zkID/releases/download/RSA-X.509-Cert-latest";
+import release from "./zkid-release.json";
+
+const RELEASE_BASE = `https://github.com/privacy-ethereum/zkID/releases/download/${release.tag}`;
 const SMT_SNAPSHOT_RELEASE_BASE =
   "https://github.com/privacy-ethereum/moica-revocation-smt/releases/download/snapshot-latest";
 

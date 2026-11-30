@@ -4,6 +4,7 @@
 // download — gzip determinism transitively pins the decompressed payload,
 // so a separate manifest.json isn't needed.
 
+import release from "../zkid-release.json";
 import type { SmtIssuer } from "./smt-client";
 
 export type CircuitKind =
@@ -28,13 +29,13 @@ export interface SmtAssetManifest {
 export const CIRCUITS: Record<CircuitKind, CircuitManifest> = {
   certChainRS2048: {
     kind: "certChainRS2048",
-    numPublic: 19,
+    numPublic: 20,
     pkUrl: "/keys/cert_chain_rs2048_proving.key.gz",
     witnessWasmUrl: "/keys/certChainRS2048.wasm.gz",
   },
   certChainRS4096: {
     kind: "certChainRS4096",
-    numPublic: 36,
+    numPublic: 37,
     pkUrl: "/keys/cert_chain_rs4096_proving.key.gz",
     witnessWasmUrl: "/keys/certChainRS4096.wasm.gz",
   },
@@ -54,8 +55,7 @@ export const SMT_SNAPSHOTS: Record<SmtIssuer, SmtAssetManifest> = {
 export const SMT_WASM = { url: "/smt-snapshot/smt.wasm" };
 export const SMT_WASM_EXEC = { url: "/smt-snapshot/wasm_exec.js" };
 
-const KEYS_RELEASE_API =
-  "https://api.github.com/repos/privacy-ethereum/zkID/releases/tags/RSA-X.509-Cert-latest";
+export const KEYS_RELEASE_API = `https://api.github.com/repos/privacy-ethereum/zkID/releases/tags/${release.tag}`;
 const SMT_RELEASE_API =
   "https://api.github.com/repos/privacy-ethereum/moica-revocation-smt/releases/tags/snapshot-latest";
 

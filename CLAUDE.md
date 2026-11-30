@@ -47,8 +47,8 @@ Public-output layouts (the verifier parses witnesses in declaration order):
 
 | Circuit              | Layout                                                       |
 |----------------------|--------------------------------------------------------------|
-| `cert_chain_rs2048`  | `[pk_commit, issuer_rsa_modulus[17], smt_root]` — 19 elems   |
-| `cert_chain_rs4096`  | `[pk_commit, issuer_rsa_modulus[34], smt_root]` — 36 elems   |
+| `cert_chain_rs2048`  | `[pk_commit, issuer_rsa_modulus[17], smt_root, currentTime]` — 20 elems |
+| `cert_chain_rs4096`  | `[pk_commit, issuer_rsa_modulus[34], smt_root, currentTime]` — 37 elems |
 | `user_sig_rs2048`    | `[pk_commit, nullifier, app_id_packed, challenge]` — 4 elems |
 
 The verifier wire schema (from the upstream zkID
@@ -97,7 +97,7 @@ wasm-init cost for clean cancellation semantics.
 ### Asset pipeline
 
 The web app fetches every binary it needs from
-[`privacy-ethereum/zkID`](https://github.com/privacy-ethereum/zkID/releases/tag/RSA-X.509-Cert-latest) — at build time for
+[`privacy-ethereum/zkID`](https://github.com/privacy-ethereum/zkID/releases/tag/RSA-X.509-Cert-v2.0.0) — at build time for
 WASM bundles, and at runtime for proving keys.
 
 **Build time** (`scripts/fetch-assets.mjs`, run by `pnpm fetch:assets`):
@@ -112,8 +112,9 @@ The script also writes two tiny stubs (`src/wasm/package.json` and
 `src/wasm/index.js`) so the wasm-bindgen ESM surface resolves under Vite.
 
 **Runtime** (Worker, `src/worker.ts` + `src/asset-download.ts`):
-- `/keys/*` proxies to `https://github.com/privacy-ethereum/zkID/releases/download/RSA-X.509-Cert-latest/<asset>`
-  (see `vite.config.ts`).
+- `/keys/*` proxies to `https://github.com/privacy-ethereum/zkID/releases/download/RSA-X.509-Cert-v2.0.0/<asset>`
+  (see `vite.config.ts`). The tag lives in `zkid-release.json`, the one place
+  the edge function, vite config, fetch script and manifest read it from.
 - `/smt-snapshot/*` proxies to
   `https://github.com/privacy-ethereum/moica-revocation-smt/releases/download/snapshot-latest/<asset>`.
 
