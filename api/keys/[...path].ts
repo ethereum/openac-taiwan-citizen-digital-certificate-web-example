@@ -40,8 +40,7 @@ export default async function handler(request: Request): Promise<Response> {
   if (contentType) headers.set("content-type", contentType);
   const contentLength = upstreamRes.headers.get("content-length");
   if (contentLength) headers.set("content-length", contentLength);
-  // Same staleness reason as the SMT proxy; longer max-age because zkID
-  // release tags are immutable, so this can cache longer than the CRL snapshot.
+  // Assets under a release tag never change, so they cache longer than the CRL snapshot.
   headers.set("cache-control", "public, max-age=300, must-revalidate");
 
   return new Response(upstreamRes.body, { status: 200, headers });

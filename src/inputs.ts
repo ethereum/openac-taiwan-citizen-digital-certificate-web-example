@@ -37,9 +37,8 @@ export interface SplitInputs {
 }
 
 /**
- * Current UTC time as the 12-digit YYMMDDHHMMSS decimal string the cert-chain
- * circuit takes as its public `currentTime`. The two-digit year is only
- * unambiguous for 2000..2049, matching ASN.1 UTCTime.
+ * Current UTC time as YYMMDDHHMMSS, the cert-chain circuit's `currentTime`.
+ * Throws outside 2000..2049, the UTCTime range.
  */
 export function currentTimeUtc(now: Date = new Date()): string {
   const year = now.getUTCFullYear();
