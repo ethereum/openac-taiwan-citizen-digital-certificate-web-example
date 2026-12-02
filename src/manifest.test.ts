@@ -6,6 +6,7 @@ import {
   basename,
   CIRCUITS,
   fetchReleaseDigests,
+  KEYS_RELEASE_API,
   ManifestError,
   requireDigest,
   SMT_SNAPSHOTS,
@@ -13,8 +14,7 @@ import {
   SMT_WASM_EXEC,
 } from "./manifest";
 
-const KEYS_API =
-  "https://api.github.com/repos/privacy-ethereum/zkID/releases/tags/RSA-X.509-Cert-latest";
+const KEYS_API = KEYS_RELEASE_API;
 const SMT_API =
   "https://api.github.com/repos/privacy-ethereum/moica-revocation-smt/releases/tags/snapshot-latest";
 

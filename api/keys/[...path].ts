@@ -10,10 +10,11 @@
 // is part of the filename, not a Content-Encoding), so fetch won't auto-
 // decompress and the worker's DecompressionStream pipeline keeps working.
 
+import release from "../../zkid-release.json";
+
 export const config = { runtime: "edge" };
 
-const RELEASE_BASE =
-  "https://github.com/privacy-ethereum/zkID/releases/download/RSA-X.509-Cert-latest";
+const RELEASE_BASE = `https://github.com/privacy-ethereum/zkID/releases/download/${release.tag}`;
 
 export default async function handler(request: Request): Promise<Response> {
   const url = new URL(request.url);
@@ -39,8 +40,7 @@ export default async function handler(request: Request): Promise<Response> {
   if (contentType) headers.set("content-type", contentType);
   const contentLength = upstreamRes.headers.get("content-length");
   if (contentLength) headers.set("content-length", contentLength);
-  // Same staleness reason as the SMT proxy; longer max-age because zkID
-  // `RSA-X.509-Cert-latest` rotates far less often than the CRL snapshot.
+  // Assets under a release tag never change, so they cache longer than the CRL snapshot.
   headers.set("cache-control", "public, max-age=300, must-revalidate");
 
   return new Response(upstreamRes.body, { status: 200, headers });

@@ -4,7 +4,7 @@ Vite + TypeScript example app that runs cert-chain + user-sig Spartan2 zero-
 knowledge proofs in the browser against a Taiwanese citizen digital
 certificate (自然人憑證) read via a HiPKI smart-card reader. Prover WASM and
 circuit bundles are downloaded from the
-[`privacy-ethereum/zkID`](https://github.com/privacy-ethereum/zkID/releases/tag/RSA-X.509-Cert-latest) GitHub release.
+[`privacy-ethereum/zkID`](https://github.com/privacy-ethereum/zkID/releases/tag/RSA-X.509-Cert-v2.0.0) GitHub release.
 Verification is server-side via
 [`go-zkid-verifier`](https://github.com/privacy-ethereum/go-zkid-verifier).
 
@@ -67,7 +67,7 @@ Runtime URLs (all gzipped on the server):
   read)
 
 SHA-256 digests come from the GitHub Release API:
-`api.github.com/repos/privacy-ethereum/zkID/releases/tags/RSA-X.509-Cert-latest` and
+`api.github.com/repos/privacy-ethereum/zkID/releases/tags/RSA-X.509-Cert-v2.0.0` and
 `api.github.com/repos/privacy-ethereum/moica-revocation-smt/releases/tags/snapshot-latest`.
 Digests verify the gzipped bytes during streaming download.
 
